@@ -1,0 +1,93 @@
+###########################################################
+# CT010 - Concluir pedido (fluxo transacional completo)
+#
+# Objetivo:
+# Validar o fluxo completo de compra, desde a adição de produto
+# no carrinho até a finalização do pedido com pagamento.
+#
+# Fluxo:
+# 1. Inicializa aplicativo e adiciona produto ao carrinho
+# 2. Acessa o carrinho e prossegue para checkout
+# 3. Realiza login
+# 4. Preenche dados de endereço de entrega
+# 5. Preenche dados de pagamento
+# 6. Revisa o pedido
+# 7. Finaliza a compra
+# 8. Valida conclusão do pedido
+###########################################################
+
+appId: com.saucelabs.mydemoapp.android
+tags:
+  - smoke
+  - checkout
+  - transactional
+---
+
+# ---------- Inicialização ----------
+# Limpa o estado da aplicação para garantir isolamento do teste
+- launchApp:
+    clearState: true
+
+# ---------- Adicionar produto ----------
+# Seleciona produto e adiciona ao carrinho
+- tapOn:
+    id: "productIV"
+- tapOn:
+    id: "cartBt"
+
+# ---------- Validação do carrinho ----------
+# Acessa o carrinho e valida item adicionado
+- tapOn:
+    id: "cartIV"
+- assertVisible: "1 Items"
+- assertVisible: "$ 29,99"
+
+# ---------- Checkout ----------
+# Prossegue para o fluxo de checkout
+- tapOn:
+    id: "cartBt"
+
+# ---------- Login ----------
+# Executa o subflow reutilizável, realiza login com usuário válido para o checkout
+- runFlow: ../../flows/login/login_standard.yaml
+
+# ---------- Preenchimento do endereço ----------
+- runFlow: ../../flows/login/fill_address.yaml
+
+# ---------- Preenchimento do pagamento ----------
+- runFlow: ../../flows/login/fill_payment.yaml
+
+# ---------- Revisão do pedido ----------
+# Valida todos os dados exibidos na tela de revisão
+
+# Produto
+- assertVisible: "Sauce Labs Backpack"
+- assertVisible: "$ 29.99"
+
+# Endereço de entrega
+- assertVisible: ${output.nome}
+- assertVisible: ${output.rua}
+- assertVisible: "${output.cidade}, ${output.estado}"
+- assertVisible: "${output.pais}, ${output.cep}"
+
+# Método de pagamento
+- scroll
+
+- assertVisible: ${output.nomeCartao}
+- assertVisible: ${output.numeroCartaoFormatado}
+- assertVisible: "Exp: ${output.validade.substring(0,2)}/${output.validade.substring(2)}"
+- assertVisible: "$5.99"
+- assertVisible: "1 Items"
+- assertVisible: "$ 35,98"
+
+# ---------- Finalização ----------
+# Confirma pagamento e finaliza o pedido
+- tapOn:
+    id: "paymentBtn"
+
+# ---------- Validação final ----------
+# Valida conclusão do pedido e retorno à lista de produtos
+- assertVisible: "Checkout Complete"
+- tapOn:
+    id: "shoopingBt"
+- assertVisible: "Products"

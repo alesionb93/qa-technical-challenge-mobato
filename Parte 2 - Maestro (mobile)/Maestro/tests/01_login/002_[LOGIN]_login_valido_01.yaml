@@ -1,0 +1,38 @@
+###########################################################
+# CT002 - Login válido (usuário 1)
+#
+# Objetivo:
+# Validar que um usuário válido consegue realizar login
+# e que a opção de logout está disponível no menu.
+#
+# Fluxo:
+# 1. Realiza login com usuário válido
+# 2. Valida acesso à tela de produtos
+# 3. Acessa menu e faz logout
+# 4. Valida retorno à tela de login
+###########################################################
+
+appId: com.saucelabs.mydemoapp.android
+tags:
+  - smoke
+  - login
+  - positive
+---
+
+# ---------- Login ----------
+# Executa o subflow reutilizável responsável por autenticar 
+# um usuário válido na aplicação
+- runFlow: ../../flows/login/login_standard.yaml
+
+# ---------- Logout ----------
+# Acessa menu de opções para efetuar logout
+- tapOn:
+    id: "menuIV"
+- tapOn:
+    id: "itemTV"
+    index: 10
+- tapOn:
+    id: "button1"
+
+# Valida retorno à tela inicial de login
+- assertVisible: "Login"

@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="P31824AA70372" tests="4" failures="0" time="38.0">
+    <testcase id="001_[LOGIN]_campos_vazios" name="001_[LOGIN]_campos_vazios" classname="001_[LOGIN]_campos_vazios" file="01_login\001_[LOGIN]_campos_vazios.yaml" time="4.0" status="SUCCESS">
+      <properties>
+        <property name="tags" value="regression, login, negative"/>
+      </properties>
+    </testcase>
+    <testcase id="002_[LOGIN]_login_valido_01" name="002_[LOGIN]_login_valido_01" classname="002_[LOGIN]_login_valido_01" file="01_login\002_[LOGIN]_login_valido_01.yaml" time="15.0" status="SUCCESS">
+      <properties>
+        <property name="tags" value="smoke, login, positive"/>
+      </properties>
+    </testcase>
+    <testcase id="003_[LOGIN]_login_valido_02" name="003_[LOGIN]_login_valido_02" classname="003_[LOGIN]_login_valido_02" file="01_login\003_[LOGIN]_login_valido_02.yaml" time="14.0" status="SUCCESS">
+      <properties>
+        <property name="tags" value="regression, login, positive"/>
+      </properties>
+    </testcase>
+    <testcase id="004_[LOGIN]_usuario_bloqueado" name="004_[LOGIN]_usuario_bloqueado" classname="004_[LOGIN]_usuario_bloqueado" file="01_login\004_[LOGIN]_usuario_bloqueado.yaml" time="5.0" status="SUCCESS">
+      <properties>
+        <property name="tags" value="regression, login, negative"/>
+      </properties>
+    </testcase>
+  </testsuite>
+</testsuites>

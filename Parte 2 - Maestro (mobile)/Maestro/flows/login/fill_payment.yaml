@@ -1,0 +1,34 @@
+appId: com.saucelabs.mydemoapp.android
+---
+
+# ---------- Geração de dados dinâmicos ----------
+# Gera dados aleatórios para pagamento
+- runScript: ../../scripts/generatePayment.js
+
+# ---------- Preenchimento do pagamento ----------
+
+# Preenche nome no cartão
+- tapOn:
+    id: "nameET"
+- inputText: ${output.nomeCartao}
+
+# Preenche número do cartão
+- tapOn:
+    id: "cardNumberET"
+- inputText: ${output.numeroCartao}
+
+# Preenche data de validade
+- tapOn:
+    id: "expirationDateET"
+- inputText: ${output.validade}
+
+# Preenche código de segurança
+- tapOn:
+    id: "securityCodeET"
+- inputText: ${output.cvv}
+
+# Fecha teclado e confirma pagamento
+- tapOn: "Voltar"
+
+- tapOn:
+    id: "paymentBtn"

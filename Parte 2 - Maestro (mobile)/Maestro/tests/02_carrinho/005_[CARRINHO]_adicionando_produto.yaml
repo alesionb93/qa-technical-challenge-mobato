@@ -1,0 +1,46 @@
+###########################################################
+# CT005 - Adicionar produto ao carrinho
+#
+# Objetivo:
+# Validar que é possível adicionar um produto ao carrinho
+# e visualizar as informações corretas na tela do carrinho.
+#
+# Fluxo:
+# 1. Inicializa o aplicativo com estado limpo
+# 2. Adiciona um produto ao carrinho
+# 3. Acessa o carrinho
+# 4. Valida produto e valores exibidos
+###########################################################
+
+appId: com.saucelabs.mydemoapp.android
+tags:
+  - smoke
+  - cart
+  - positive
+---
+
+# ---------- Inicialização ----------
+# Limpa o estado da aplicação para garantir isolamento do teste
+- launchApp:
+    clearState: true
+
+# ---------- Adicionar produto ----------
+# Seleciona um produto e adiciona ao carrinho
+- tapOn:
+    id: "productIV"
+- tapOn:
+    id: "cartBt"
+
+# ---------- Validação do carrinho ----------
+# Acessa o carrinho para validar os itens adicionados
+- tapOn:
+    id: "cartIV"
+
+# Valida presença do produto, preço unitário, quantidade e total
+- assertVisible: "Sauce Labs Backpack"
+- assertVisible: "$ 29.99"
+- assertVisible: "1 Items"
+- assertVisible: "$ 29,99"
+- assertVisible:
+    text: "1"
+    index: 1

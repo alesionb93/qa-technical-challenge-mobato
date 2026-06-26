@@ -1,0 +1,12 @@
+flows:
+  # - "**/*.yaml"  # #-> Full regressivo (Roda a automação de todas as subpastas na pasta raiz)
+   - "01_login/*.yaml"
+  # - "02_carrinho/*.yaml"
+  # - "03_fechamento_de_pedido/*.yaml"
+
+
+executionOrder:
+  continueOnFailure: false  
+
+env:
+  APP_ID: br.com.eyemobile.eyemobilepos

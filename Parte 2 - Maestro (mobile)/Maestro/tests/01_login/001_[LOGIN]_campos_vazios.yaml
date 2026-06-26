@@ -1,0 +1,26 @@
+###########################################################
+# CT001 - Login com campos vazios
+#
+# Objetivo:
+# Validar que o sistema exibe mensagem de erro quando o usuário
+# tenta realizar login sem preencher nenhum campo.
+#
+# Fluxo:
+# 1. Acessa a tela de login
+# 2. Tenta realizar login sem preencher campos
+# 3. Valida exibição da mensagem de erro
+###########################################################
+
+appId: com.saucelabs.mydemoapp.android
+tags:
+  - regression
+  - login
+  - negative
+---
+
+# Acessa a tela de login com campos vazios
+- tapOn:
+    id: "loginBtn"
+
+# Valida exibição da mensagem de erro de campo obrigatório
+- assertVisible: "Username is required"

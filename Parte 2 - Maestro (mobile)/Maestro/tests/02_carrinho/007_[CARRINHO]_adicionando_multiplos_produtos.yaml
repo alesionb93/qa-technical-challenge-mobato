@@ -1,0 +1,65 @@
+###########################################################
+# CT007 - Adicionar múltiplos produtos ao carrinho
+#
+# Objetivo:
+# Validar que é possível adicionar múltiplos produtos ao carrinho
+# e que a lista de itens e o valor total são calculados corretamente.
+#
+# Fluxo:
+# 1. Inicializa o aplicativo com estado limpo
+# 2. Adiciona três unidades do mesmo produto
+# 3. Acessa o carrinho
+# 4. Valida presença de todos os itens e total
+###########################################################
+
+appId: com.saucelabs.mydemoapp.android
+tags:
+  - regression
+  - cart
+  - positive
+---
+
+# ---------- Inicialização ----------
+# Limpa o estado da aplicação para garantir isolamento do teste
+- launchApp:
+    clearState: true
+
+# ---------- Adicionar produto ----------
+# Adiciona três unidades do mesmo produto ao carrinho
+- tapOn:
+    id: "productIV"
+- tapOn:
+    id: "cartBt"
+- tapOn: "Voltar"
+- tapOn:
+    id: "productIV"
+    index: 2
+- tapOn:
+    id: "cartBt"
+- tapOn: "Voltar"
+- scroll
+- tapOn:
+    id: "productIV"
+    index: 2
+- tapOn:
+    id: "cartBt"
+
+# ---------- Validação do carrinho ----------
+# Acessa o carrinho para validar todos os itens adicionados
+- tapOn:
+    id: "cartIV"
+
+# Valida presença dos produtos, preços e quantidade total
+- assertVisible: "Sauce Labs Backpack"
+- assertVisible: "$ 29.99"
+- assertVisible: "Sauce Labs Backpack (orange)"
+- assertVisible:
+    text: "$ 29.99"
+    index: 1
+- scroll
+- assertVisible: "Sauce Labs Backpack (violet)"
+- assertVisible:
+    text: "$ 29.99"
+    index: 1
+- assertVisible: "3 Items"
+- assertVisible: "$ 89,97"

@@ -1,0 +1,179 @@
+###########################################################
+# CT012 - Concluir pedido com variações de cor
+#
+# Objetivo:
+# Validar o fluxo completo de compra com múltiplas variações
+# de cor de um mesmo produto, verificando se as informações
+# são refletidas corretamente no carrinho e no checkout.
+#
+# Fluxo:
+# 1. Inicializa aplicativo e adiciona variações do produto
+# 2. Acessa o carrinho e valida itens
+# 3. Prossegue para checkout e realiza login
+# 4. Preenche dados de endereço de entrega
+# 5. Preenche dados de pagamento
+# 6. Revisa o pedido com as variações selecionadas
+# 7. Finaliza a compra
+# 8. Valida conclusão do pedido
+###########################################################
+
+appId: com.saucelabs.mydemoapp.android
+tags:
+  - regression
+  - checkout
+  - transactional
+---
+
+# ---------- Inicialização ----------
+# Limpa o estado da aplicação para garantir isolamento do teste
+- launchApp:
+    clearState: true
+
+# ---------- Adicionar produto ----------
+# Adiciona produto base e seleciona cor para a primeira unidade
+- tapOn:
+    id: "productIV"
+- tapOn:
+    id: "cartBt"
+- tapOn:
+    id: "colorIV"
+    index: 1
+- tapOn:
+    id: "cartBt"
+
+# Seleciona cor para a segunda unidade
+- tapOn:
+    id: "colorIV"
+    index: 2
+- tapOn:
+    id: "cartBt"
+
+# Seleciona cor para a terceira unidade
+- tapOn:
+    id: "colorIV"
+    index: 3
+- tapOn:
+    id: "cartBt"
+
+# ---------- Validação do carrinho ----------
+# Acessa o carrinho para validar as variações adicionadas
+- tapOn:
+    id: "cartIV"
+
+# Valida presença do produto base na lista
+- assertVisible: "Sauce Labs Backpack"
+- assertVisible: "$ 29.99"
+- assertVisible:
+    id: "colorIV"
+
+# Valida primeira variação de cor
+- assertVisible:
+    text: "Sauce Labs Backpack"
+    index: 1
+- assertVisible:
+    id: "colorIV"
+    index: 1
+
+# Rola para validar segunda variação de cor
+- scroll
+
+# Valida segunda variação de cor
+- assertVisible: "Sauce Labs Backpack"
+- assertVisible: "$ 29.99"
+- assertVisible:
+    text: "Displays color of selected product"
+    index: 1
+
+# Rola para validar terceira variação de cor
+- scroll
+
+# Valida terceira variação de cor
+- assertVisible: "Sauce Labs Backpack"
+- assertVisible: "$ 29.99"
+- assertVisible:
+    text: "Displays color of selected product"
+    index: 1
+
+# Valida quantidade total e valor somado das variações
+- assertVisible: "4 Items"
+- assertVisible: "$ 119,96"
+
+# ---------- Checkout ----------
+# Prossegue para o fluxo de checkout
+- tapOn:
+    id: "cartBt"
+
+# ---------- Login ----------
+# Executa o subflow reutilizável, realiza login com usuário válido para o checkout
+- runFlow: ../../flows/login/login_standard.yaml
+
+# ---------- Preenchimento do endereço ----------
+- runFlow: ../../flows/login/fill_address.yaml
+
+# ---------- Preenchimento do pagamento ----------
+- runFlow: ../../flows/login/fill_payment.yaml
+
+# ---------- Revisão do pedido ----------
+# Confirmar visibilidade dos produtos e suas variações
+
+# Produto 1
+- assertVisible: "Sauce Labs Backpack"
+- assertVisible: "$ 29.99"
+- assertVisible: "Displays color of selected product"
+
+# Produto 2
+- assertVisible:
+    text: "Sauce Labs Backpack"
+    index: 1
+- assertVisible:
+    text: "$ 29.99"
+    index: 1
+- assertVisible:
+    text: "Displays color of selected product"
+    index: 1
+
+- scroll
+
+# Produto 3
+- assertVisible:
+    text: "$ 29.99"
+    index: 1
+- assertVisible:
+    text: "Sauce Labs Backpack"
+    index: 1
+- assertVisible:
+    text: "Displays color of selected product"
+    index: 2
+
+# Produto 4
+- scroll
+- assertVisible: "Sauce Labs Backpack"
+- assertVisible: "$ 29.99"
+- assertVisible: "Displays color of selected product"
+
+# Endereço de entrega
+- assertVisible: ${output.nome}
+- assertVisible: ${output.rua}
+- assertVisible: "${output.cidade}, ${output.estado}"
+- assertVisible: "${output.pais}, ${output.cep}"
+
+# Método de pagamento
+- scroll
+
+- assertVisible: ${output.nomeCartao}
+- assertVisible: ${output.numeroCartaoFormatado}
+- assertVisible: "Exp: ${output.validade.substring(0,2)}/${output.validade.substring(2)}"
+- assertVisible: "4 Items"
+- assertVisible: "$ 125,95"
+
+# ---------- Finalização ----------
+# Confirma pagamento e finaliza o pedido
+- tapOn:
+    id: "paymentBtn"
+
+# ---------- Validação final ----------
+# Valida conclusão do pedido e retorno à lista de produtos
+- assertVisible: "Checkout Complete"
+- tapOn:
+    id: "shoopingBt"
+- assertVisible: "Products"

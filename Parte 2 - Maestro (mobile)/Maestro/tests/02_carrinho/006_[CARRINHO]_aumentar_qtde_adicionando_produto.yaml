@@ -1,0 +1,54 @@
+###########################################################
+# CT006 - Aumentar quantidade do produto no carrinho
+#
+# Objetivo:
+# Validar que é possível aumentar a quantidade de um produto
+# no carrinho e que o valor total é recalculado corretamente.
+#
+# Fluxo:
+# 1. Inicializa o aplicativo com estado limpo
+# 2. Adiciona um produto ao carrinho
+# 3. Aumenta a quantidade do produto em 3 vezes
+# 4. Acessa o carrinho e valida quantidade e total
+###########################################################
+
+appId: com.saucelabs.mydemoapp.android
+tags:
+  - regression
+  - cart
+  - positive
+---
+
+# ---------- Inicialização ----------
+# Limpa o estado da aplicação para garantir isolamento do teste
+- launchApp:
+    clearState: true
+
+# ---------- Adicionar produto ----------
+# Seleciona um produto e adiciona ao carrinho
+- tapOn:
+    id: "productIV"
+
+# ---------- Aumentar quantidade ----------
+# Incrementa a quantidade do produto selecionado
+- repeat:
+    times: 3
+    commands:
+      - tapOn:
+            id: "plusIV"
+
+# ---------- Validação do carrinho ----------
+# Acessa o carrinho para validar quantidade e valores
+- tapOn:
+    id: "cartBt"
+- tapOn:
+    id: "cartIV"
+
+# Valida produto, preço unitário, quantidade e valor total
+- assertVisible: "Sauce Labs Backpack"
+- assertVisible: "$ 29.99"
+- assertVisible:
+    text: "4"
+    index: 1
+- assertVisible: "4 Items"
+- assertVisible: "$ 119,96"

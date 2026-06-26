@@ -1,0 +1,9 @@
+appId: com.saucelabs.mydemoapp.android
+---
+# ---------- Login ----------
+# Seleciona usuário pré-cadastrado e realiza login
+- tapOn:
+    id: "username1TV"
+
+- tapOn:
+    id: "loginBtn"

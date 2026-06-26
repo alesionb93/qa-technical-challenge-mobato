@@ -1,0 +1,45 @@
+appId: com.saucelabs.mydemoapp.android
+---
+
+# ---------- Geração de dados dinâmicos ----------
+# Executa script responsável por gerar dados aleatórios
+# para preenchimento do endereço de entrega
+- runScript: ../../scripts/generateAddress.js
+
+# ---------- Preenchimento do endereço ----------
+# Preenche nome completo do destinatário
+- tapOn:
+    id: "fullNameET"
+- inputText: ${output.nome}
+
+# Preenche endereço de entrega
+- tapOn:
+    id: "address1ET"
+- inputText: ${output.rua}
+
+# Preenche cidade
+- tapOn:
+    id: "cityET"
+- inputText: ${output.cidade}
+
+# Preenche estado
+- tapOn:
+    id: "stateET"
+- inputText: ${output.estado}
+- tapOn: "Voltar"
+
+# Preenche CEP
+- tapOn:
+    id: "zipET"
+- inputText: ${output.cep}
+- tapOn: "Voltar"
+
+# Preenche país
+- tapOn:
+    id: "countryET"
+- inputText: ${output.pais}
+- tapOn: "Voltar"
+
+# Confirma endereço e prossegue para pagamento
+- tapOn:
+    id: "paymentBtn"

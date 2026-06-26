@@ -1,0 +1,88 @@
+###########################################################
+# CT009 - Limpar carrinho removendo todos os produtos
+#
+# Objetivo:
+# Validar que é possível remover todos os itens do carrinho
+# e que o sistema atualiza corretamente até o estado vazio,
+# permitindo retornar à lista de produtos.
+#
+# Fluxo:
+# 1. Inicializa o aplicativo com estado limpo
+# 2. Adiciona dois produtos ao carrinho
+# 3. Acessa o carrinho e valida itens
+# 4. Remove primeiro item e valida atualização
+# 5. Remove último item e valida carrinho vazio
+# 6. Retorna à tela de produtos
+###########################################################
+
+appId: com.saucelabs.mydemoapp.android
+tags:
+  - regression
+  - cart
+  - positive
+---
+
+# ---------- Inicialização ----------
+# Limpa o estado da aplicação para garantir isolamento do teste
+- launchApp:
+    clearState: true
+
+# ---------- Adicionar produto ----------
+# Adiciona dois produtos diferentes ao carrinho
+- tapOn:
+    id: "productIV"
+- tapOn:
+    id: "cartBt"
+- tapOn: "Voltar"
+- tapOn:
+    id: "productIV"
+    index: 2
+- tapOn:
+    id: "cartBt"
+- tapOn: "Voltar"
+
+# ---------- Validação inicial do carrinho ----------
+# Acessa o carrinho antes da remoção
+- tapOn:
+    id: "cartIV"
+
+# Valida presença dos produtos e total com dois itens
+- assertVisible: "Sauce Labs Backpack"
+- assertVisible: "$ 29.99"
+- assertVisible: "Sauce Labs Backpack (orange)"
+- assertVisible:
+    text: "$ 29.99"
+    index: 1
+- assertVisible: "2 Items"
+- assertVisible: "$ 59,98"
+
+# ---------- Remover produto ----------
+# Remove um item do carrinho
+- tapOn:
+    id: "removeBt"
+
+# Aguarda atualização da quantidade no carrinho
+- extendedWaitUntil:
+    visible: "1 Items"
+    timeout: 80000
+
+# Valida que o total foi recalculado com um item restante
+- assertVisible: "$ 29,99"
+
+# ---------- Remover produto ----------
+# Remove o último item do carrinho
+- tapOn:
+    id: "removeBt"
+
+# Aguarda atualização para carrinho vazio
+- extendedWaitUntil:
+    visible: "No Items"
+    timeout: 8000
+
+# ---------- Finalização ----------
+# Retorna para a lista de produtos
+- tapOn:
+    id: "shoppingBt"
+
+# Valida retorno à tela inicial de produtos
+- assertVisible: "Products"

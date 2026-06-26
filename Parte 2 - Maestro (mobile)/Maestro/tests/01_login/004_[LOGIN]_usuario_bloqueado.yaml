@@ -1,0 +1,29 @@
+###########################################################
+# CT004 - Login com usuário bloqueado
+#
+# Objetivo:
+# Validar que o sistema exibe mensagem de bloqueio quando
+# um usuário com conta bloqueada tenta realizar login.
+#
+# Fluxo:
+# 1. Seleciona usuário bloqueado
+# 2. Tenta realizar login
+# 3. Valida exibição da mensagem de bloqueio
+###########################################################
+
+appId: com.saucelabs.mydemoapp.android
+tags:
+  - regression
+  - login
+  - negative
+---
+
+# ---------- Login ----------
+# Seleciona usuário bloqueado e tenta realizar login
+- tapOn:
+    id: "username2TV"
+- tapOn:
+    id: "loginBtn"
+
+# Valida exibição da mensagem de usuário bloqueado
+- assertVisible: "Sorry this user has been locked out."

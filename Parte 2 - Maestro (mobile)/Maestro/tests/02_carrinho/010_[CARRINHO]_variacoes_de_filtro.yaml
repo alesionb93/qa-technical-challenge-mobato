@@ -1,0 +1,50 @@
+###########################################################
+# CT013 - Variações de filtro no carrinho
+#
+# Objetivo:
+# Validar que os filtros de ordenação por preço ascendente
+# e descendente funcionam corretamente na listagem.
+#
+# Fluxo:
+# 1. Inicializa aplicativo e acessa a listagem
+# 2. Aplica filtro de preço ascendente
+# 3. Valida exibição do menor preço
+# 4. Aplica filtro de preço descendente
+# 5. Valida exibição do maior preço
+###########################################################
+
+appId: com.saucelabs.mydemoapp.android
+tags:
+  - regression
+  - catalog
+  - positive
+---
+
+# ---------- Inicialização ----------
+# Limpa o estado e valida carregamento inicial
+- launchApp:
+    clearState: true
+
+# Valida presença do produto e preço base na listagem
+- assertVisible: "Sauce Labs Backpack"
+- assertVisible: "$ 29.99"
+
+# ---------- Filtro ascendente ----------
+# Aplica ordenação por preço ascendente
+- tapOn:
+    id: "sortIV"
+- tapOn:
+    id: "priceAscCL"
+
+# Valida que o menor preço é exibido primeiro
+- assertVisible: "$ 7.99"
+
+# ---------- Filtro descendente ----------
+# Aplica ordenação por preço descendente
+- tapOn:
+    id: "sortIV"
+- tapOn:
+    id: "priceDesCL"
+
+# Valida que o maior preço é exibido primeiro
+- assertVisible: "$ 49.99"
